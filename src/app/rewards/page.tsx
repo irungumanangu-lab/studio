@@ -14,7 +14,7 @@ function GuestView() {
     <div className="text-center max-w-3xl mx-auto">
       <h1 className="font-headline text-4xl md:text-5xl font-bold">The Tarz Elite Rewards Program</h1>
       <p className="mt-4 text-lg text-muted-foreground">
-        Join our exclusive club and get rewarded for your loyalty. Earn points on every wash, unlock new tiers, and access members-only perks.
+        Join our exclusive club and get rewarded for your loyalty. Earn value on every service, unlock new tiers, and access members-only perks.
       </p>
       <Card className="glass-card mt-8 p-6 text-left">
           <h3 className='font-headline text-xl mb-4'>How It Works</h3>
@@ -23,7 +23,7 @@ function GuestView() {
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">1</div>
                   <div>
                       <h4 className="font-semibold">Spend & Earn</h4>
-                      <p className="text-muted-foreground">Earn 5 loyalty points for every 100 Ksh spent on any of our services.</p>
+                      <p className="text-muted-foreground">Earn 5 Ksh in loyalty value for every 100 Ksh spent on any of our services.</p>
                   </div>
               </li>
               <li className="flex items-start gap-4">
@@ -37,7 +37,7 @@ function GuestView() {
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">3</div>
                   <div>
                       <h4 className="font-semibold">Redeem & Enjoy</h4>
-                      <p className="text-muted-foreground">Use your points for bonus wash credit, service discounts, and more. 1 point = 1 Ksh.</p>
+                      <p className="text-muted-foreground">Use your loyalty value for bonus wash credit and service discounts. 1 point = 1 Ksh.</p>
                   </div>
               </li>
           </ol>
@@ -66,7 +66,7 @@ function LoggedInView() {
                 <Card className="glass-card">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2"><Gift className="text-primary"/> Redeemable Rewards</CardTitle>
-                        <CardDescription>Use your points for bonus wash credit.</CardDescription>
+                        <CardDescription>Use your loyalty value for bonus wash credit.</CardDescription>
                     </CardHeader>
                     <CardContent className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         {redeemOptions.map(option => (
@@ -102,8 +102,8 @@ function LoggedInView() {
                 {/* Loyalty Summary */}
                 <Card className="glass-card text-center p-6">
                     <p className="text-sm text-muted-foreground">Loyalty Value</p>
-                    <p className="font-bold text-5xl text-primary my-2">{loyalty.points.toLocaleString()}</p>
-                    <p className="text-sm text-muted-foreground">Available Points</p>
+                    <p className="font-bold text-5xl text-primary my-2">Ksh {loyalty.points.toLocaleString()}</p>
+                    <p className="text-sm text-muted-foreground">Available Balance</p>
 
                     <div className="text-left mt-6">
                         <div className="flex justify-between items-center mb-1">
@@ -117,7 +117,7 @@ function LoggedInView() {
                 {/* Ledger Preview */}
                 <Card className="glass-card">
                     <CardHeader>
-                        <CardTitle>Points Ledger</CardTitle>
+                        <CardTitle>Ledger</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <Accordion type="single" collapsible>

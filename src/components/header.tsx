@@ -60,7 +60,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <div className="hidden md:block">
             {user.isGuest ? (
-              <Button onClick={login}>Login / Sign Up</Button>
+              <Button onClick={login}>Login / Create Account</Button>
             ) : (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -105,7 +105,7 @@ export function Header() {
               </nav>
               <div className="mt-8 pt-8 border-t">
               {user.isGuest ? (
-              <Button onClick={() => { login(); setIsMobileMenuOpen(false); }} className="w-full">Login / Sign Up</Button>
+              <Button onClick={() => { login(); setIsMobileMenuOpen(false); }} className="w-full">Login / Create Account</Button>
             ) : (
                 <>
                 <div className="flex items-center gap-4 mb-4">

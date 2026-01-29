@@ -9,7 +9,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Tarz Elite',
-  description: 'Premium Car Wash & Detailing',
+  description: 'Premium Fabric Care & Laundry Services',
   icons: {
     icon: '/favicon.ico',
   },

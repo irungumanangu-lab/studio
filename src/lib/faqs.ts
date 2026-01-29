@@ -8,23 +8,23 @@ export const faqs: FAQ[] = [
   // Services
   {
     topic: 'services',
-    question: 'How long does a ceramic coating last?',
-    answer: 'Our standard ceramic coating package offers protection for up to 2 years. We also offer premium packages with 5-year and lifetime warranties. The longevity depends on maintenance and driving conditions.',
+    question: 'What is steam washing and is it safe for delicate items?',
+    answer: 'Steam washing is a gentle yet powerful cleaning method that uses high-temperature steam to clean and sanitize fabrics without harsh chemicals. It is exceptionally safe for delicate items like suits, gowns, and silks.',
   },
   {
     topic: 'services',
-    question: 'Is steam washing safe for my car\'s paint?',
-    answer: 'Yes, steam washing is very safe. It uses less water and no harsh chemicals, gently lifting dirt and grime without scratching the paint. It\'s an effective and eco-friendly cleaning method.',
+    question: 'How is the "Wash & Dry" service priced?',
+    answer: 'Our Wash & Dry service is priced per kilogram (KG). This makes it a cost-effective solution for your everyday laundry needs. We\'ll weigh your laundry upon receiving it to determine the final price.',
   },
   {
     topic: 'services',
-    question: 'What is included in Full Interior Detailing?',
-    answer: 'Our Full Interior Detailing includes deep vacuuming, shampooing of carpets and upholstery, cleaning and conditioning of leather, and a thorough wipe-down and polishing of all surfaces like the dashboard and door panels.',
+    question: 'Do you offer specialized cleaning for items like wedding gowns or carpets?',
+    answer: 'Yes. Our "Garments & Household" category covers specialized cleaning for high-value or difficult items, including wedding gowns, curtains, carpets, and more. Each item undergoes a specific process tailored to its material.',
   },
   {
     topic: 'services',
-    question: 'Do I need paint correction before ceramic coating?',
-    answer: 'It is highly recommended. Ceramic coating locks in the current state of your paint. Performing paint correction first removes imperfections like swirls and scratches, ensuring the coating is applied over a flawless surface for the best results.',
+    question: 'Can I request special detergents or treatments?',
+    answer: 'Absolutely. We offer extras like hypoallergenic detergents for sensitive skin and starch application for a crisp finish. You can add these during the booking process or by leaving a note for our team.',
   },
 
   // Booking
@@ -35,13 +35,13 @@ export const faqs: FAQ[] = [
   },
   {
     topic: 'booking',
-    question: 'Do you offer pickup and drop-off services?',
-    answer: 'Yes, we offer a convenient pickup and drop-off service for most locations within Nairobi. You can select this option during the booking process.',
+    question: 'Is your pickup and drop-off service free?',
+    answer: 'Our pickup and drop-off service is complimentary for all orders over 10kg. For smaller orders, a small convenience fee applies. You can select this option during the booking process.',
   },
   {
     topic: 'booking',
-    question: 'Can I book multiple services at once?',
-    answer: 'Yes, our "Elite Package" combines several of our most popular services. For a custom package, please contact us directly or speak to our AI concierge, and we can create a booking tailored to your needs.',
+    question: 'How do I schedule a pickup?',
+    answer: 'During Step 2 of the booking process, you can select your preferred date and time slot for pickup. Our team will confirm the schedule with you.',
   },
   {
     topic: 'booking',
@@ -52,22 +52,22 @@ export const faqs: FAQ[] = [
   // Rewards
   {
     topic: 'rewards',
-    question: 'How do I earn loyalty points?',
-    answer: 'You earn 5 loyalty points for every 100 Ksh you spend on our services. Points are automatically added to your account after a completed and paid service.',
+    question: 'How do I earn loyalty value?',
+    answer: 'You earn 5 Ksh in loyalty value for every 100 Ksh you spend on our services. The value is automatically added to your account after a completed and paid service.',
   },
   {
     topic: 'rewards',
-    question: 'What can I use my loyalty points for?',
-    answer: 'Loyalty points can be redeemed for bonus wash value, which can be used to pay for future services, or for special discounts on our premium services. 1 point is equivalent to 1 Ksh in loyalty value.',
+    question: 'What can I use my loyalty value for?',
+    answer: 'Your loyalty value can be redeemed for bonus wash credit, which can be used to pay for any future service. It\'s like cash in your Tarz Elite account. 1 point equals 1 Ksh.',
   },
   {
     topic: 'rewards',
-    question: 'Do my loyalty points expire?',
-    answer: 'No, your loyalty points never expire as long as your account remains active. An active account is one that has had at least one transaction in the last 12 months.',
+    question: 'Does my loyalty value expire?',
+    answer: 'No, your loyalty value never expires as long as your account remains active. An active account is one that has had at least one transaction in the last 12 months.',
   },
   {
     topic: 'rewards',
-    question: 'How do I check my points balance?',
-    answer: 'You can check your points balance, tier status, and transaction ledger on the "Rewards" page after logging into your account.',
+    question: 'How do I check my loyalty balance?',
+    answer: 'You can check your loyalty value, tier status, and transaction ledger on the "Rewards" page after logging into your account.',
   },
 ];

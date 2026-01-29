@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -31,12 +32,12 @@ const steps = [
 
 const bookingSchema = z.object({
   serviceId: z.string().min(1, 'Please select a service.'),
-  vehicleType: z.string().min(1, 'Please select your vehicle type.'),
   pickupDropoff: z.boolean().default(false),
   address: z.string().optional(),
   bookingDate: z.date({ required_error: 'A date is required.' }),
   bookingTime: z.string().min(1, 'Please select a time.'),
   loadEstimate: z.string().optional(),
+  notes: z.string().optional(),
   name: z.string().optional(),
   phone: z.string().optional(),
   email: z.string().optional(),
@@ -46,7 +47,7 @@ const bookingSchema = z.object({
 type BookingFormData = z.infer<typeof bookingSchema>;
 
 function Step1({ onNext, form }: { onNext: () => void, form: any }) {
-    const { watch, setValue } = form;
+    const { watch } = form;
     const selectedServiceId = watch('serviceId');
 
   return (
@@ -89,37 +90,19 @@ function Step1({ onNext, form }: { onNext: () => void, form: any }) {
 }
 
 function Step2({ onNext, onBack, form }: { onNext: () => void, onBack: () => void, form: any }) {
-    const { watch, formState: { errors } } = form;
+    const { watch } = form;
     const pickupDropoff = watch('pickupDropoff');
-    const serviceId = watch('serviceId');
-    const selectedService = services.find(s => s.id === serviceId);
 
   return (
     <div>
       <h2 className="font-headline text-2xl mb-6">Enter Details</h2>
       <div className="space-y-6">
-        <FormField control={form.control} name="vehicleType" render={({ field }) => (
-            <FormItem>
-                <FormLabel>Vehicle Type</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select your vehicle type" /></SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                        {selectedService?.pricing.map(p => (
-                            <SelectItem key={p.vehicleType} value={p.vehicleType}>{p.vehicleType}</SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-                <FormMessage />
-            </FormItem>
-        )}/>
         <FormField control={form.control} name="pickupDropoff" render={({ field }) => (
             <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 glass-card">
                 <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                 <div className="space-y-1 leading-none">
                     <FormLabel>Request Pickup & Drop-off</FormLabel>
-                    <CardDescription>We'll come to you. Additional charges may apply.</CardDescription>
+                    <CardDescription>Free for orders above 10kg. We'll come to you.</CardDescription>
                 </div>
             </FormItem>
         )}/>
@@ -162,6 +145,21 @@ function Step2({ onNext, onBack, form }: { onNext: () => void, onBack: () => voi
                 </Select><FormMessage /></FormItem>
             )}/>
         </div>
+        <FormField control={form.control} name="loadEstimate" render={({ field }) => (
+            <FormItem>
+                <FormLabel>Load Estimate (Optional)</FormLabel>
+                <FormControl><Input placeholder="e.g., 5kg, 2 suits, 1 duvet" {...field} /></FormControl>
+                 <CardDescription>Give us an idea of what you're sending. Final price will be based on actuals.</CardDescription>
+                <FormMessage />
+            </FormItem>
+        )}/>
+        <FormField control={form.control} name="notes" render={({ field }) => (
+            <FormItem>
+                <FormLabel>Special Instructions (Optional)</FormLabel>
+                <FormControl><Textarea placeholder="e.g., Please use hypoallergenic detergent, starch on collars." {...field} /></FormControl>
+                <FormMessage />
+            </FormItem>
+        )}/>
       </div>
       <div className="mt-8 flex justify-between">
         <Button variant="outline" onClick={onBack}><ChevronLeft className="mr-2" /> Back</Button>
@@ -176,13 +174,15 @@ function Step3({ onBack, form, setStep }: { onBack: () => void, form: any, setSt
     const { watch, getValues } = form;
     const values = getValues();
     const service = services.find(s => s.id === values.serviceId);
-    const pricing = service?.pricing.find(p => p.vehicleType === values.vehicleType);
-    const price = pricing?.price || service?.startingPrice || 0;
+    
+    // Simplified price logic for confirmation display
+    const price = service?.startingPrice || 0;
     const pointsToEarn = Math.floor(price / 100) * 5;
 
     const handleConfirm = () => {
         if (user.isGuest) {
-            login();
+            // Here you would typically handle account creation
+            login(); // For now, just log in the sample user
         }
         setStep(4);
     }
@@ -195,17 +195,17 @@ function Step3({ onBack, form, setStep }: { onBack: () => void, form: any, setSt
                     <CardHeader><CardTitle>Booking Summary</CardTitle></CardHeader>
                     <CardContent className="space-y-2">
                         <div className="flex justify-between"><span>Service:</span><span className="font-semibold">{service?.name}</span></div>
-                        <div className="flex justify-between"><span>Vehicle:</span><span className="font-semibold">{values.vehicleType}</span></div>
-                        <div className="flex justify-between items-center"><div className="flex items-center gap-2"><CalendarIcon className="w-4 h-4" /> Date:</div><span className="font-semibold">{format(values.bookingDate, "PPP")}</span></div>
+                        <div className="flex justify-between items-center"><div className="flex items-center gap-2"><CalendarIcon className="w-4 h-4" /> Date:</div><span className="font-semibold">{values.bookingDate ? format(values.bookingDate, "PPP") : 'N/A'}</span></div>
                         <div className="flex justify-between items-center"><div className="flex items-center gap-2"><Clock className="w-4 h-4" /> Time:</div><span className="font-semibold">{values.bookingTime}</span></div>
                         {values.pickupDropoff && <div className="flex justify-between items-center"><div className="flex items-center gap-2"><MapPin className="w-4 h-4" /> Pickup:</div><span className="font-semibold truncate max-w-[60%]">{values.address}</span></div>}
                     </CardContent>
                 </Card>
                 <Card className="glass-card">
-                    <CardHeader><CardTitle>Price Details</CardTitle></CardHeader>
+                    <CardHeader><CardTitle>Estimate</CardTitle></CardHeader>
                     <CardContent>
-                        <div className="flex justify-between text-xl"><span>Total:</span><span className="font-bold text-primary">Ksh {price.toLocaleString()}</span></div>
-                        {!user.isGuest && <p className="text-sm text-green-400 mt-2">You'll earn {pointsToEarn} loyalty points from this wash.</p>}
+                        <div className="flex justify-between text-xl"><span>Starting From:</span><span className="font-bold text-primary">Ksh {price.toLocaleString()}</span></div>
+                        <p className="text-sm text-muted-foreground mt-1">Final price will be confirmed upon inspection.</p>
+                        {!user.isGuest && <p className="text-sm text-green-400 mt-2">You'll earn at least {pointsToEarn} loyalty value from this wash.</p>}
                     </CardContent>
                 </Card>
             </div>
@@ -247,13 +247,13 @@ function ConfirmationScreen() {
                     alt={confirmationImage.description} 
                     width={200} 
                     height={150} 
-                    className="mx-auto rounded-lg mb-6" 
+                    className="mx-auto rounded-lg mb-6 object-cover" 
                     data-ai-hint={confirmationImage.imageHint}
                 />
             }
             <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
             <h2 className="font-headline text-3xl">Booking Confirmed!</h2>
-            <p className="text-muted-foreground mt-2 mb-6">Your appointment is set. We've sent a confirmation to your email and we look forward to seeing you.</p>
+            <p className="text-muted-foreground mt-2 mb-6">Your service is scheduled. We've sent a confirmation to your email and we look forward to serving you.</p>
             <div className="flex justify-center gap-4">
                 <Button>Go to My Account</Button>
                 <Button variant="secondary" asChild><a href="/">Back to Home</a></Button>
@@ -276,7 +276,7 @@ export default function BookingPage() {
   const nextStep = async () => {
     let fieldsToValidate: (keyof BookingFormData)[] = [];
     if (step === 1) fieldsToValidate = ['serviceId'];
-    if (step === 2) fieldsToValidate = ['vehicleType', 'bookingDate', 'bookingTime'];
+    if (step === 2) fieldsToValidate = ['bookingDate', 'bookingTime'];
 
     const isValid = await form.trigger(fieldsToValidate);
     if (isValid) setStep((s) => s + 1);
@@ -307,7 +307,7 @@ export default function BookingPage() {
                         </div>
                         <p className={cn("mt-2 text-sm", step >= s.id ? "text-foreground" : "text-muted-foreground")}>{s.name}</p>
                     </div>
-                    {i < steps.length - 1 && <div className={cn("flex-1 h-1 self-start mt-5", step > s.id + 1 ? 'bg-primary' : 'bg-border')} />}
+                    {i < steps.length - 1 && <div className={cn("flex-1 h-1 self-start mt-5", step > s.id ? 'bg-primary' : 'bg-border')} />}
                     </React.Fragment>
                 ))}
             </div>

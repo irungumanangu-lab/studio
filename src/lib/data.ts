@@ -7,14 +7,16 @@ export interface Service {
   startingPrice: number;
   whatsIncluded: string[];
   pricing: {
-    vehicleType: string;
+    item: string;
     price: number;
   }[];
+  pricingUnit?: string;
   image: {
     id: string;
     url: string;
     hint: string;
   };
+  isSignature?: boolean;
 }
 
 export interface Review {
@@ -48,7 +50,7 @@ export interface User {
   email: string;
   avatarUrl?: string;
   loyalty: {
-    points: number;
+    points: number; // Represents loyalty value, 1 point = 1 Ksh
     lifetimeSpend: number;
     tier: 'Bronze' | 'Silver' | 'Gold' | 'Platinum';
     nextTierSpend: number;
@@ -66,89 +68,98 @@ export const services: Service[] = [
   {
     id: 'steam-wash',
     name: 'Steam Wash',
-    valuePromise: 'A deep, sanitized clean using high-pressure steam.',
-    startingPrice: 1500,
-    whatsIncluded: ['Exterior Steam Wash', 'Interior Steam Sanitization', 'Wheel & Tire Steam Clean', 'Window Cleaning'],
+    valuePromise: 'A deep, sanitized clean using high-pressure steam for delicate fabrics.',
+    startingPrice: 800,
+    isSignature: true,
+    whatsIncluded: ['Gentle on fabrics', 'Kills 99.9% of germs & bacteria', 'Removes odors', 'Eco-friendly'],
     pricing: [
-      { vehicleType: 'Saloon / Hatchback', price: 1500 },
-      { vehicleType: 'SUV / Mid-size', price: 2000 },
-      { vehicleType: 'Van / Large SUV', price: 2500 },
+      { item: 'Suit (2-piece)', price: 800 },
+      { item: 'Dress (Standard)', price: 900 },
+      { item: 'Gown (Evening)', price: 1500 },
+      { item: 'Coat / Jacket', price: 700 },
     ],
-    image: getImage('service-steam-wash'),
+    pricingUnit: 'Garment',
+    image: getImage('service-steam-clean'),
   },
   {
-    id: 'interior-detailing',
-    name: 'Full Interior Detailing',
-    valuePromise: 'Restore your car’s interior to its former glory.',
-    startingPrice: 5000,
-    whatsIncluded: ['Deep Vacuuming', 'Upholstery & Carpet Shampooing', 'Leather Cleaning & Conditioning', 'Dashboard & Console Polishing', 'Odor Elimination'],
+    id: 'wash-and-dry',
+    name: 'Wash & Dry',
+    valuePromise: 'Perfect for your everyday laundry needs, priced by weight.',
+    startingPrice: 250,
+    whatsIncluded: ['Professional washing', 'Tumble drying', 'Neat folding', 'Standard detergent'],
     pricing: [
-      { vehicleType: 'Saloon / Hatchback', price: 5000 },
-      { vehicleType: 'SUV / Mid-size', price: 6500 },
-      { vehicleType: 'Van / Large SUV', price: 8000 },
+      { item: 'Per Kilogram (kg)', price: 250 },
     ],
-    image: getImage('service-interior'),
+    pricingUnit: 'Weight',
+    image: getImage('service-wash-dry'),
   },
   {
-    id: 'ceramic-coating',
-    name: 'Ceramic Coating',
-    valuePromise: 'Long-lasting protection and an unbeatable glossy finish.',
-    startingPrice: 25000,
-    whatsIncluded: ['Full Exterior Decontamination', 'Single-Stage Paint Correction', '9H Ceramic Coating Application (2-year)', 'Curing Process'],
+    id: 'ironing',
+    name: 'Ironing',
+    valuePromise: 'Crisp, professional ironing for a sharp look every time.',
+    startingPrice: 100,
+    whatsIncluded: ['Professional steam ironing', 'Hanger or fold options', 'Garment protection'],
     pricing: [
-      { vehicleType: 'Saloon / Hatchback', price: 25000 },
-      { vehicleType: 'SUV / Mid-size', price: 30000 },
-      { vehicleType: 'Van / Large SUV', price: 35000 },
+      { item: 'Shirt / Blouse', price: 100 },
+      { item: 'Trousers / Skirt', price: 100 },
+      { item: 'Suit (2-piece)', price: 250 },
+      { item: 'Bed Sheet', price: 200 },
     ],
-    image: getImage('service-ceramic'),
+    pricingUnit: 'Item',
+    image: getImage('service-ironing'),
   },
   {
-    id: 'paint-correction',
-    name: 'Paint Correction',
-    valuePromise: 'Remove swirls, scratches, and imperfections from your paint.',
-    startingPrice: 10000,
-    whatsIncluded: ['Clay Bar Treatment', 'Multi-Stage Compound & Polish', 'Paint Sealant Application'],
+    id: 'garments-and-household',
+    name: 'Garments & Household',
+    valuePromise: 'Specialized care for your valuable garments and large household items.',
+    startingPrice: 1200,
+    whatsIncluded: ['Item-specific cleaning process', 'Stain treatment', 'Professional finishing'],
     pricing: [
-      { vehicleType: 'Saloon / Hatchback', price: 10000 },
-      { vehicleType: 'SUV / Mid-size', price: 12000 },
-      { vehicleType: 'Van / Large SUV', price: 15000 },
+        { item: 'Duvet / Comforter', price: 1500 },
+        { item: 'Curtains (per panel)', price: 1200 },
+        { item: 'Carpet (Small)', price: 2000 },
+        { item: 'Wedding Gown', price: 5000 },
     ],
-    image: getImage('service-paint'),
+    pricingUnit: 'Item',
+    image: getImage('service-household'),
   },
   {
-    id: 'maintenance-wash',
-    name: 'Maintenance Wash',
-    valuePromise: 'The perfect wash to maintain that just-detailed look.',
-    startingPrice: 1000,
-    whatsIncluded: ['Gentle Hand Wash', 'Interior Wipe-down & Vacuum', 'Tire Dressing'],
+    id: 'household-combos',
+    name: 'Household Combos',
+    valuePromise: 'Bundle and save on cleaning for your household essentials.',
+    startingPrice: 2500,
+    whatsIncluded: ['Combined cleaning of listed items', 'Savings over individual pricing', 'Convenient one-stop-shop'],
     pricing: [
-      { vehicleType: 'Saloon / Hatchback', price: 1000 },
-      { vehicleType: 'SUV / Mid-size', price: 1200 },
-      { vehicleType: 'Van / Large SUV', price: 1500 },
+        { item: '2 Duvets Special', price: 2500 },
+        { item: 'Bedding Bundle (1 Duvet, 2 Sheets)', price: 2800 },
+        { item: 'Curtain Combo (4 panels)', price: 4000 },
     ],
-    image: getImage('service-maintenance'),
+    pricingUnit: 'Combo',
+    image: getImage('service-combo'),
   },
   {
-    id: 'premium-package',
-    name: 'The Elite Package',
-    valuePromise: 'The ultimate detailing experience for your vehicle.',
-    startingPrice: 18000,
-    whatsIncluded: ['Steam Wash', 'Full Interior Detailing', 'Single-Stage Paint Correction', 'Engine Bay Cleaning'],
-     pricing: [
-      { vehicleType: 'Saloon / Hatchback', price: 18000 },
-      { vehicleType: 'SUV / Mid-size', price: 22000 },
-      { vehicleType: 'Van / Large SUV', price: 26000 },
+    id: 'extras',
+    name: 'Extras',
+    valuePromise: 'Add-on services to complete your laundry experience.',
+    startingPrice: 0,
+    whatsIncluded: ['Convenience and special care options'],
+    pricing: [
+        { item: 'Pickup & Delivery (>10kg)', price: 0 },
+        { item: 'Pickup & Delivery (<10kg)', price: 300 },
+        { item: 'Hypoallergenic Detergent', price: 150 },
+        { item: 'Starch Application', price: 100 },
     ],
-    image: getImage('service-premium'),
+    pricingUnit: 'Service',
+    image: getImage('service-extras'),
   },
 ];
 
 export const reviews: Review[] = [
-    { id: '1', author: 'Jane Doe', avatarId: 'review-avatar-1', rating: 5, comment: 'Absolutely phenomenal service! My car looks newer than when I bought it. The ceramic coating is worth every penny.', date: '2 weeks ago', serviceId: 'ceramic-coating' },
-    { id: '2', author: 'John Smith', avatarId: 'review-avatar-2', rating: 5, comment: 'The interior detailing was incredible. They removed stains I thought were permanent. Highly recommend Tarz Elite.', date: '1 month ago', serviceId: 'interior-detailing' },
-    { id: '3', author: 'Peter Jones', avatarId: 'review-avatar-3', rating: 4, comment: 'Great steam wash, very thorough. The staff was professional and friendly. Will be back for sure.', date: '3 days ago', serviceId: 'steam-wash' },
-    { id: '4', author: 'Alice Williams', avatarId: 'review-avatar-1', rating: 5, comment: 'I got the Elite Package and was blown away. The attention to detail is second to none. My car is gleaming!', date: '1 week ago', serviceId: 'premium-package' },
-    { id: '5', author: 'Sam Brown', avatarId: 'review-avatar-2', rating: 5, comment: 'The paint correction they performed was magical. All the swirl marks are gone.', date: '3 weeks ago', serviceId: 'paint-correction' },
+    { id: '1', author: 'Jane Doe', avatarId: 'review-avatar-1', rating: 5, comment: 'My wedding dress looks brand new! The steam cleaning was so gentle and effective. Thank you, Tarz Elite!', date: '2 weeks ago', serviceId: 'steam-wash' },
+    { id: '2', author: 'John Smith', avatarId: 'review-avatar-2', rating: 5, comment: 'The wash & dry service is a lifesaver. Everything comes back perfectly folded and fresh. Saves me so much time.', date: '1 month ago', serviceId: 'wash-and-dry' },
+    { id: '3', author: 'Peter Jones', avatarId: 'review-avatar-3', rating: 4, comment: 'Reliable ironing service. My shirts are always crisp and ready for the week. Good value.', date: '3 days ago', serviceId: 'ironing' },
+    { id: '4', author: 'Alice Williams', avatarId: 'review-avatar-1', rating: 5, comment: 'I brought in a large duvet I was about to throw out. They worked magic on it! Looks and smells fantastic.', date: '1 week ago', serviceId: 'garments-and-household' },
+    { id: '5', author: 'Sam Brown', avatarId: 'review-avatar-2', rating: 5, comment: 'The convenience of the pickup and delivery service is unbeatable. Staff is always polite and on time.', date: '3 weeks ago', serviceId: 'extras' },
 ];
 
 export const guestUser: User = {
@@ -177,9 +188,9 @@ export const sampleUser: User = {
     nextTierSpend: 50000,
     lastVisit: '2024-04-15',
     ledger: [
-      { id: 'l1', date: '2024-04-15', description: 'The Elite Package', points: 90 },
-      { id: 'l2', date: '2024-03-20', description: 'Redeemed for Bonus Wash', points: -500 },
-      { id: 'l3', date: '2024-03-10', description: 'Interior Detailing', points: 250 },
+      { id: 'l1', date: '2024-04-15', description: 'Household Combo', points: 140 },
+      { id: 'l2', date: '2024-03-20', description: 'Redeemed for Bonus Credit', points: -500 },
+      { id: 'l3', date: '2024-03-10', description: 'Steam Wash (3 Suits)', points: 120 },
       { id: 'l4', date: '2024-02-01', description: 'Welcome Bonus', points: 100 },
     ],
   },
@@ -188,22 +199,22 @@ export const sampleUser: User = {
 export const offers: Offer[] = [
     {
         id: 'o1',
-        title: '20% Off Your Next Steam Wash',
-        description: 'Get a 20% discount on any Steam Wash service. Perfect for a seasonal refresh!',
-        reason: 'Because you haven\'t had a steam wash in a while.',
+        title: '15% Off Your Next Duvet Cleaning',
+        description: 'Get a 15% discount on cleaning any duvet or comforter. Perfect for a seasonal refresh!',
+        reason: 'Because you haven\'t had a duvet cleaned in a while.',
         type: 'discount',
     },
     {
         id: 'o2',
-        title: 'Free Upgrade to Interior Detailing',
-        description: 'Book a Maintenance Wash and get a free upgrade to a full Interior Detailing service.',
+        title: 'Free Hypoallergenic Upgrade',
+        description: 'Book a Wash & Dry service and get a free upgrade to our sensitive-skin friendly hypoallergenic detergent.',
         reason: 'You are just one step away from the Gold tier!',
         type: 'upgrade',
     }
 ]
 
 export const redeemOptions = [
-    { points: 500, value: 500, title: 'Ksh 500 Bonus Wash' },
-    { points: 1000, value: 1000, title: 'Ksh 1000 Bonus Wash' },
-    { points: 2500, value: 2500, title: 'Ksh 2500 Bonus Wash' },
+    { points: 500, value: 500, title: 'Ksh 500 Credit' },
+    { points: 1000, value: 1000, title: 'Ksh 1000 Credit' },
+    { points: 2500, value: 2500, title: 'Ksh 2500 Credit' },
 ];

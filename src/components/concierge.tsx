@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { usePathname } from 'next/navigation';
-import { Bot, Loader, Send, Sparkles, X, Phone, MessageCircle } from 'lucide-react';
+import { Bot, Loader, Send, Sparkles, X, Phone, MessageCircle, Mail } from 'lucide-react';
 import { useAuth } from '@/contexts/auth-provider';
 import { getConciergeAnswer } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -19,11 +19,11 @@ type Message = {
   text: string;
 };
 
-const suggestedActions = [
-  { text: "Book a wash", href: "/booking" },
-  { text: "Check my loyalty status", href: "/rewards" },
-  { text: "View service prices", href: "/services" },
-];
+type SuggestedAction = {
+  text: string;
+  href?: string;
+  question?: string;
+}
 
 export function Concierge() {
   const [isOpen, setIsOpen] = useState(false);
@@ -35,7 +35,30 @@ export function Concierge() {
   const { user } = useAuth();
   const pathname = usePathname();
 
-  const isBookingConfirmation = pathname.startsWith('/booking') && new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('step') === 'confirm';
+  const isBookingFinalStep = pathname === '/booking' && new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('step') === '4';
+
+  const suggestedActions = useMemo(() => {
+    if (pathname === '/services') {
+      return [
+        { text: 'Help me choose a service', question: 'Which service is right for me?' },
+        { text: 'Steam Wash pricing', question: 'What is the price for Steam Wash?' },
+        { text: 'See ironing reviews', question: 'What are the reviews for ironing?' },
+      ];
+    }
+    if (pathname === '/rewards') {
+      return [
+        { text: 'Check my loyalty value', question: 'What is my loyalty value?' },
+        { text: 'Redeem for bonus credit', href: '/rewards' },
+        { text: 'Why did I get this offer?', question: 'Why did I get my current offers?' },
+      ];
+    }
+    // Default for Home page
+    return [
+      { text: 'Book in 30 seconds', href: '/booking' },
+      { text: 'See Steam Wash prices', href: '/services' },
+      { text: 'How does loyalty work?', question: 'How does loyalty value work?' },
+    ];
+  }, [pathname]);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && !sessionStorage.getItem('hasPulsed')) {
@@ -51,7 +74,7 @@ export function Concierge() {
           id: 'initial',
           sender: 'ai',
           text: user.isGuest
-            ? 'Welcome to Tarz Elite! How can I assist you today?'
+            ? 'Welcome to Tarz Elite! How can I assist you with your fabric care needs today?'
             : `Welcome back, ${user.name}! How can I help you?`,
         },
       ]);
@@ -64,9 +87,7 @@ export function Concierge() {
     }
   }, [messages]);
 
-  const handleSubmit = async (e?: React.FormEvent, question?: string) => {
-    if (e) e.preventDefault();
-    const query = question || inputValue;
+  const handleQuery = async (query: string) => {
     if (!query.trim() || isLoading) return;
 
     const userMessage: Message = { id: Date.now().toString(), sender: 'user', text: query };
@@ -76,16 +97,30 @@ export function Concierge() {
 
     let userContext = `The user is on the ${pathname} page.`;
     if (!user.isGuest) {
-      userContext += ` They are logged in as ${user.name} with ${user.loyalty.points} loyalty points.`;
+      userContext += ` They are logged in as ${user.name} with ${user.loyalty.points} loyalty value.`;
     }
 
     const aiResponseText = await getConciergeAnswer(query, userContext);
     const aiMessage: Message = { id: (Date.now() + 1).toString(), sender: 'ai', text: aiResponseText };
     setMessages((prev) => [...prev, aiMessage]);
     setIsLoading(false);
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleQuery(inputValue);
   };
   
-  if (isBookingConfirmation) return null;
+  const handleActionClick = (action: SuggestedAction) => {
+    if (action.href) {
+        setIsOpen(false);
+    }
+    if (action.question) {
+        handleQuery(action.question);
+    }
+  }
+
+  if (isBookingFinalStep) return null;
 
   return (
     <>
@@ -154,11 +189,17 @@ export function Concierge() {
             
           <div className="border-t p-4 bg-background/50">
             {messages.length <= 2 && (
-              <div className="mb-3 grid grid-cols-2 gap-2">
+              <div className="mb-3 grid grid-cols-1 gap-2">
                 {suggestedActions.map(action => (
-                    <Button key={action.href} variant="outline" size="sm" asChild>
-                        <Link href={action.href} onClick={() => setIsOpen(false)}>{action.text}</Link>
-                    </Button>
+                    action.href ? (
+                        <Button key={action.text} variant="outline" size="sm" asChild>
+                            <Link href={action.href!} onClick={() => handleActionClick(action)}>{action.text}</Link>
+                        </Button>
+                    ) : (
+                        <Button key={action.text} variant="outline" size="sm" onClick={() => handleActionClick(action)}>
+                            {action.text}
+                        </Button>
+                    )
                 ))}
               </div>
             )}
@@ -171,6 +212,11 @@ export function Concierge() {
                 <Button variant="outline" size="sm" asChild className="flex-1">
                     <a href="tel:+254700123456">
                         <Phone className="mr-2 h-4 w-4"/> Call Us
+                    </a>
+                </Button>
+                <Button variant="outline" size="sm" asChild className="flex-1">
+                    <a href="mailto:contact@tarzelite.com">
+                        <Mail className="mr-2 h-4 w-4"/> Email
                     </a>
                 </Button>
             </div>

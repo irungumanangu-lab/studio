@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ArrowRight, ChevronDown, Download, Star, X } from 'lucide-react';
 
 import {
@@ -27,6 +27,7 @@ import { services, reviews as allReviews } from '@/lib/data';
 import type { Service, Review } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { fetchContextualFaqs } from '@/app/actions';
+import { cn } from '@/lib/utils';
 
 function ServiceReviews({ serviceId, close }: { serviceId: string; close: () => void }) {
   const serviceReviews = allReviews.filter((r) => r.serviceId === serviceId);
@@ -88,13 +89,13 @@ function ServiceReviews({ serviceId, close }: { serviceId: string; close: () => 
 function ServiceDetail({ service, close, openReviews }: { service: Service, close: () => void, openReviews: (serviceId: string) => void }) {
   const [faqs, setFaqs] = useState<{ question: string; answer: string }[]>([]);
 
-  useState(() => {
+  useEffect(() => {
     async function getFaqs() {
       const relevantFaqs = await fetchContextualFaqs('services');
       setFaqs(relevantFaqs);
     }
     getFaqs();
-  });
+  }, []);
 
   return (
     <div>
@@ -111,6 +112,7 @@ function ServiceDetail({ service, close, openReviews }: { service: Service, clos
       </div>
       <div className="p-6">
         <SheetHeader className="mb-6">
+           {service.isSignature && <Badge className="w-fit mb-2">Signature Service</Badge>}
           <SheetTitle className="font-headline text-3xl">{service.name}</SheetTitle>
           <p className="text-lg text-muted-foreground">{service.valuePromise}</p>
         </SheetHeader>
@@ -121,14 +123,14 @@ function ServiceDetail({ service, close, openReviews }: { service: Service, clos
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Vehicle Type</TableHead>
+                    <TableHead>{service.pricingUnit || 'Item'}</TableHead>
                     <TableHead className="text-right">Price</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {service.pricing.map((p) => (
-                    <TableRow key={p.vehicleType}>
-                      <TableCell>{p.vehicleType}</TableCell>
+                    <TableRow key={p.item}>
+                      <TableCell>{p.item}</TableCell>
                       <TableCell className="text-right font-semibold">Ksh {p.price.toLocaleString()}</TableCell>
                     </TableRow>
                   ))}
@@ -184,6 +186,11 @@ export default function ServicesPage() {
     setSelectedService(null);
     setReviewsServiceId(serviceId);
   }
+
+  const openDetails = (service: Service) => {
+    setReviewsServiceId(null);
+    setSelectedService(service);
+  }
   
   return (
     <>
@@ -191,10 +198,10 @@ export default function ServicesPage() {
         <div className="text-center max-w-3xl mx-auto">
           <h1 className="font-headline text-4xl md:text-5xl font-bold">Our Services</h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Discover our comprehensive range of detailing services, designed to make your vehicle look and feel brand new.
+            Expert care for your garments and household fabrics. Precision, hygiene, and consistency in every cycle.
           </p>
           <Button variant="outline" className="mt-6">
-            <Download className="mr-2 h-4 w-4" /> Download Price List (PDF)
+            <Download className="mr-2 h-4 w-4 text-primary" /> Download Price List (PDF)
           </Button>
         </div>
 
@@ -202,6 +209,7 @@ export default function ServicesPage() {
           {services.map((service) => (
             <Card
               key={service.id}
+              id={service.id}
               className="glass-card overflow-hidden group hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1 flex flex-col"
             >
               <div className="relative h-48 w-full">
@@ -213,6 +221,7 @@ export default function ServicesPage() {
                   data-ai-hint={service.image.hint}
                 />
                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                 {service.isSignature && <Badge className="absolute top-4 right-4">Signature</Badge>}
               </div>
               <CardContent className="p-6 flex flex-col flex-grow">
                  <h2 className="font-headline text-2xl mb-2">{service.name}</h2>
@@ -220,7 +229,8 @@ export default function ServicesPage() {
                  <p className="text-sm text-foreground/60 mb-6">Starts from <span className="font-bold text-lg text-primary">Ksh {service.startingPrice.toLocaleString()}</span></p>
                  <div className="flex gap-2 mt-auto">
                     <Button className="flex-1 font-bold" asChild><Link href={`/booking?service=${service.id}`}>Book</Link></Button>
-                    <Button variant="secondary" onClick={() => setSelectedService(service)} className="flex-1">Details</Button>
+                    <Button variant="secondary" onClick={() => openDetails(service)} className="flex-1">Details</Button>
+                    <Button variant="ghost" onClick={() => openReviews(service.id)}>Reviews</Button>
                  </div>
               </CardContent>
             </Card>

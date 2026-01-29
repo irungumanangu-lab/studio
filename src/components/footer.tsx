@@ -10,7 +10,7 @@ export function Footer() {
           <div className="md:col-span-1">
             <Logo className="h-10 w-auto mb-4" />
             <p className="text-muted-foreground text-sm">
-              The pinnacle of automotive care and detailing.
+              The pinnacle of fabric care and laundry services.
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:col-span-3">
