@@ -12,6 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import { useBookingModal } from '@/hooks/use-booking-modal';
 
 type Message = {
   id: string;
@@ -23,6 +24,7 @@ type SuggestedAction = {
   text: string;
   href?: string;
   question?: string;
+  action?: () => void;
 }
 
 export function Concierge() {
@@ -34,31 +36,34 @@ export function Concierge() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { user } = useAuth();
   const pathname = usePathname();
+  const bookingModal = useBookingModal();
 
-  const isBookingFinalStep = pathname === '/booking' && new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '').get('step') === '4';
+  const isBookingActive = bookingModal.isOpen;
 
-  const suggestedActions = useMemo(() => {
-    if (pathname === '/services') {
-      return [
+  const suggestedActions: SuggestedAction[] = useMemo(() => {
+    const actions: SuggestedAction[] = [];
+    if (pathname.includes('/services')) {
+      actions.push(
         { text: 'Help me choose a service', question: 'Which service is right for me?' },
-        { text: 'Steam Wash pricing', question: 'What is the price for Steam Wash?' },
-        { text: 'See ironing reviews', question: 'What are the reviews for ironing?' },
-      ];
-    }
-    if (pathname === '/rewards') {
-      return [
+        { text: 'See Steam Wash pricing', question: 'What is the price for Steam Wash?' },
+        { text: 'See reviews for ironing', question: 'What are the reviews for ironing?' },
+      );
+    } else if (pathname.includes('/rewards')) {
+      actions.push(
         { text: 'Check my loyalty value', question: 'What is my loyalty value?' },
-        { text: 'Redeem for bonus credit', href: '/rewards' },
+        { text: 'Redeem for a bonus wash', href: '/rewards' },
         { text: 'Why did I get this offer?', question: 'Why did I get my current offers?' },
-      ];
+      );
+    } else { // Default for Home page and others
+      actions.push(
+        { text: 'Book in under 30 seconds', action: () => bookingModal.openModal() },
+        { text: 'See prices for Steam Wash', href: '/services' },
+        { text: 'How does loyalty value work?', question: 'How does loyalty value work?' },
+      );
     }
-    // Default for Home page
-    return [
-      { text: 'Book in 30 seconds', href: '/booking' },
-      { text: 'See Steam Wash prices', href: '/services' },
-      { text: 'How does loyalty work?', question: 'How does loyalty value work?' },
-    ];
-  }, [pathname]);
+    return actions;
+  }, [pathname, bookingModal]);
+
 
   useEffect(() => {
     if (typeof window !== 'undefined' && !sessionStorage.getItem('hasPulsed')) {
@@ -97,7 +102,7 @@ export function Concierge() {
 
     let userContext = `The user is on the ${pathname} page.`;
     if (!user.isGuest) {
-      userContext += ` They are logged in as ${user.name} with ${user.loyalty.points} loyalty value.`;
+      userContext += ` They are logged in as ${user.name} with ${user.loyalty.loyaltyValue} loyalty value.`;
     }
 
     const aiResponseText = await getConciergeAnswer(query, userContext);
@@ -112,15 +117,24 @@ export function Concierge() {
   };
   
   const handleActionClick = (action: SuggestedAction) => {
+    setIsOpen(false); // Close concierge on action
     if (action.href) {
-        setIsOpen(false);
+        // Handled by Link component
     }
     if (action.question) {
-        handleQuery(action.question);
+        // Re-open and ask question
+        setTimeout(() => {
+            setIsOpen(true);
+            handleQuery(action.question!);
+        }, 300);
+    }
+    if (action.action) {
+        action.action();
     }
   }
 
-  if (isBookingFinalStep) return null;
+  // Disable concierge during booking confirmation and payment
+  if (isBookingActive && bookingModal.step >= 3) return null;
 
   return (
     <>
@@ -191,15 +205,15 @@ export function Concierge() {
             {messages.length <= 2 && (
               <div className="mb-3 grid grid-cols-1 gap-2">
                 {suggestedActions.map(action => (
-                    action.href ? (
-                        <Button key={action.text} variant="outline" size="sm" asChild>
-                            <Link href={action.href!} onClick={() => handleActionClick(action)}>{action.text}</Link>
-                        </Button>
-                    ) : (
-                        <Button key={action.text} variant="outline" size="sm" onClick={() => handleActionClick(action)}>
-                            {action.text}
-                        </Button>
-                    )
+                    <Button 
+                        key={action.text} 
+                        variant="outline" 
+                        size="sm" 
+                        asChild={!!action.href}
+                        onClick={() => !action.href && handleActionClick(action)}
+                    >
+                        {action.href ? <Link href={action.href} onClick={() => handleActionClick(action)}>{action.text}</Link> : action.text}
+                    </Button>
                 ))}
               </div>
             )}

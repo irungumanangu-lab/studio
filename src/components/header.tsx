@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, UserCircle, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import React, { useState } from 'react';
 
 import { useAuth } from '@/contexts/auth-provider';
@@ -19,17 +19,20 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Logo } from './logo';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { useBookingModal } from '@/hooks/use-booking-modal';
 
 const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/rewards', label: 'Rewards' },
-  { href: '/booking', label: 'Book' },
+  { href: '/about', label: 'About' },
+  { href: '/testimonials', label: 'Testimonials' },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const { user, login, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const bookingModal = useBookingModal();
 
   const renderNavLinks = (isMobile = false) =>
     navLinks.map((link) => (
@@ -57,7 +60,7 @@ export function Header() {
         <nav className="hidden md:flex items-center gap-6">
           {renderNavLinks()}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <div className="hidden md:block">
             {user.isGuest ? (
               <Button onClick={login}>Login / Create Account</Button>
@@ -79,11 +82,15 @@ export function Header() {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild><Link href="/app">Dashboard</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="/app/profile">Profile</Link></DropdownMenuItem>
+                  <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logout}>Log out</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
           </div>
+          <Button onClick={() => bookingModal.openModal()} className="hidden md:inline-flex">Book a Wash</Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">

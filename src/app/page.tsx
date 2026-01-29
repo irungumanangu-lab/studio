@@ -1,19 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Star, Droplets, Shirt } from 'lucide-react';
+import { ArrowRight, Star, Droplets, Shirt, Phone, Mail, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { services } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Footer } from '@/components/footer';
 
-export default function Home() {
+function HeroSection() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-laundry');
-
   return (
-    <div className="flex flex-col items-center">
-      {/* Hero Section */}
-      <section className="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
+    <section className="relative w-full h-[70vh] md:h-[80vh] flex items-center justify-center text-center text-white overflow-hidden">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -53,18 +51,45 @@ export default function Home() {
             </Button>
         </div>
       </section>
+  );
+}
 
-      {/* Services Preview Section */}
-      <section id="services" className="w-full py-16 md:py-24 bg-background">
+function TrustStrip() {
+    return (
+        <section className="bg-background w-full">
+            <div className="container mx-auto px-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center py-8">
+                    <div className="p-4">
+                        <h3 className="font-semibold text-lg text-foreground">Free washes earned, not guessed</h3>
+                        <p className="text-muted-foreground text-sm">Our loyalty system is transparent. Your value grows with every wash.</p>
+                    </div>
+                    <div className="p-4 border-x border-border">
+                        <h3 className="font-semibold text-lg text-foreground">Every reward is traceable</h3>
+                        <p className="text-muted-foreground text-sm">Check your full loyalty ledger anytime. See every point earned and spent.</p>
+                    </div>
+                    <div className="p-4">
+                        <h3 className="font-semibold text-lg text-foreground">You always know where you stand</h3>
+                        <p className="text-muted-foreground text-sm">No complex rules. Your loyalty value is your credit. Simple as that.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function PricingPreview() {
+    const previewServices = services.filter(s => ['steam-wash', 'wash-and-dry', 'ironing'].includes(s.id));
+    return (
+        <section id="services" className="w-full py-16 md:py-24 bg-card/30">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Signature Services</h2>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">A Service for Every Fabric</h2>
             <p className="mt-4 text-lg text-muted-foreground">
               From daily essentials to delicate garments, we provide expert care for all your fabrics.
             </p>
           </div>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.slice(0, 3).map((service) => (
+            {previewServices.map((service) => (
               <Card key={service.id} className="glass-card overflow-hidden group hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-1">
                 <CardHeader>
                   <div className="flex items-center gap-4">
@@ -77,49 +102,63 @@ export default function Home() {
                 <CardContent>
                   <p className="text-muted-foreground mb-4">{service.valuePromise}</p>
                   <p className="text-sm text-foreground/60 mb-6">Starting from <span className="font-bold text-lg text-primary">Ksh {service.startingPrice.toLocaleString()}</span></p>
-                  <Button asChild variant="link" className="p-0 text-primary">
+                  <Button asChild variant="secondary" className="w-full">
                     <Link href={`/services#${service.id}`}>
-                      Learn More <ArrowRight className="ml-2 w-4 h-4" />
+                      View Details
                     </Link>
                   </Button>
                 </CardContent>
               </Card>
             ))}
           </div>
+            <div className="text-center mt-12">
+                <Button asChild size="lg">
+                    <Link href="/services">Explore All Services</Link>
+                </Button>
+            </div>
         </div>
       </section>
+    );
+}
 
-      {/* Loyalty Program Teaser */}
-      <section className="w-full py-16 md:py-24 bg-card/30">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-            <div className="max-w-md">
-              <Badge variant="outline" className="text-primary border-primary/50 mb-4">Elite Rewards</Badge>
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">Get Rewarded for Your Loyalty</h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                Join our exclusive loyalty program and earn value with every wash. Redeem for bonus wash credit, service discounts, and more. The more you visit, the more you earn.
-              </p>
-              <Button asChild size="lg" className="mt-8 font-bold">
-                <Link href="/rewards">
-                  Discover Rewards <ArrowRight />
-                </Link>
-              </Button>
-            </div>
-            <div>
-              <Card className="glass-card p-8">
-                <div className="flex flex-col items-center text-center">
-                  <p className="text-muted-foreground">Your Next Reward is Waiting</p>
-                  <p className="font-bold text-6xl text-primary my-4">250 <span className="text-2xl">Ksh</span></p>
-                  <p className="text-muted-foreground max-w-xs">Earn 5 Ksh in loyalty value for every 100 Ksh spent. Start your journey to exclusive perks today.</p>
-                  <div className="w-full h-2 bg-muted rounded-full mt-6">
-                    <div className="h-2 bg-primary rounded-full w-3/4" />
-                  </div>
+function ContactBlock() {
+    return (
+        <section className="w-full py-16 md:py-24 bg-background">
+            <div className="container mx-auto px-4 text-center">
+                <h2 className="font-headline text-3xl md:text-4xl font-bold">Get in Touch</h2>
+                <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Have questions or need a custom quote? Our team is ready to assist you.
+                </p>
+                <div className="mt-8 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div className="flex flex-col items-center gap-2">
+                        <Phone className="w-8 h-8 text-primary"/>
+                        <h3 className="font-semibold">Call Us</h3>
+                        <a href="tel:+254700123456" className="text-muted-foreground hover:text-primary">+254 700 123 456</a>
+                    </div>
+                    <div className="flex flex-col items-center gap-2">
+                        <Mail className="w-8 h-8 text-primary"/>
+                        <h3 className="font-semibold">Email Us</h3>
+                        <a href="mailto:contact@tarzelite.com" className="text-muted-foreground hover:text-primary">contact@tarzelite.com</a>
+                    </div>
+                    <div className="flex flex-col items-center gap-2">
+                        <MapPin className="w-8 h-8 text-primary"/>
+                        <h3 className="font-semibold">Find Us</h3>
+                        <p className="text-muted-foreground">Utawala, behind I&M Bank, Opp. APTC</p>
+                    </div>
                 </div>
-              </Card>
             </div>
-          </div>
-        </div>
-      </section>
+        </section>
+    )
+}
+
+export default function Home() {
+  return (
+    <div className="flex flex-col items-center">
+      <HeroSection />
+      <TrustStrip />
+      <PricingPreview />
+      <ContactBlock />
+      <Footer />
     </div>
   );
 }

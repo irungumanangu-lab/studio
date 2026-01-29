@@ -33,7 +33,8 @@ export interface LoyaltyLedgerEntry {
   id: string;
   date: string;
   description: string;
-  points: number;
+  relatedVisitId?: string;
+  points: number; // Can be positive (earned) or negative (redeemed)
 }
 
 export interface Offer {
@@ -42,6 +43,7 @@ export interface Offer {
   description: string;
   reason: string;
   type: 'bonus' | 'discount' | 'upgrade';
+  expiresAt: string;
 }
 
 export interface User {
@@ -50,7 +52,7 @@ export interface User {
   email: string;
   avatarUrl?: string;
   loyalty: {
-    points: number; // Represents loyalty value, 1 point = 1 Ksh
+    loyaltyValue: number; // Current redeemable value. 1 point = 1 Ksh
     lifetimeSpend: number;
     tier: 'Bronze' | 'Silver' | 'Gold' | 'Platinum';
     nextTierSpend: number;
@@ -61,7 +63,7 @@ export interface User {
 
 const getImage = (id: string) => {
   const img = PlaceHolderImages.find(p => p.id === id);
-  return { id, url: img?.imageUrl ?? '', hint: img?.imageHint ?? '' };
+  return { id, url: img?.imageUrl ?? 'https://placehold.co/600x400/0B1A2A/E6C36A', hint: img?.imageHint ?? 'placeholder' };
 };
 
 export const services: Service[] = [
@@ -167,7 +169,7 @@ export const guestUser: User = {
   name: 'Guest',
   email: '',
   loyalty: {
-    points: 0,
+    loyaltyValue: 0,
     lifetimeSpend: 0,
     tier: 'Bronze',
     nextTierSpend: 5000,
@@ -182,15 +184,15 @@ export const sampleUser: User = {
   email: 'alex.k@email.com',
   avatarUrl: PlaceHolderImages.find(p => p.id === 'review-avatar-3')?.imageUrl,
   loyalty: {
-    points: 1250,
+    loyaltyValue: 1250,
     lifetimeSpend: 25000,
     tier: 'Silver',
     nextTierSpend: 50000,
     lastVisit: '2024-04-15',
     ledger: [
-      { id: 'l1', date: '2024-04-15', description: 'Household Combo', points: 140 },
-      { id: 'l2', date: '2024-03-20', description: 'Redeemed for Bonus Credit', points: -500 },
-      { id: 'l3', date: '2024-03-10', description: 'Steam Wash (3 Suits)', points: 120 },
+      { id: 'l1', date: '2024-04-15', description: 'Spend on Household Combo', relatedVisitId: 'V1023', points: 140 },
+      { id: 'l2', date: '2024-03-20', description: 'Redeemed for Bonus Wash', relatedVisitId: 'V1011', points: -500 },
+      { id: 'l3', date: '2024-03-10', description: 'Spend on Steam Wash (3 Suits)', relatedVisitId: 'V1011', points: 120 },
       { id: 'l4', date: '2024-02-01', description: 'Welcome Bonus', points: 100 },
     ],
   },
@@ -203,6 +205,7 @@ export const offers: Offer[] = [
         description: 'Get a 15% discount on cleaning any duvet or comforter. Perfect for a seasonal refresh!',
         reason: 'Because you haven\'t had a duvet cleaned in a while.',
         type: 'discount',
+        expiresAt: '2024-12-31'
     },
     {
         id: 'o2',
@@ -210,11 +213,12 @@ export const offers: Offer[] = [
         description: 'Book a Wash & Dry service and get a free upgrade to our sensitive-skin friendly hypoallergenic detergent.',
         reason: 'You are just one step away from the Gold tier!',
         type: 'upgrade',
+        expiresAt: '2024-11-30'
     }
 ]
 
 export const redeemOptions = [
-    { points: 500, value: 500, title: 'Ksh 500 Credit' },
-    { points: 1000, value: 1000, title: 'Ksh 1000 Credit' },
-    { points: 2500, value: 2500, title: 'Ksh 2500 Credit' },
+    { points: 500, value: 500, title: 'Ksh 500' },
+    { points: 1000, value: 1000, title: 'Ksh 1000' },
+    { points: 2500, value: 2500, title: 'Ksh 2500' },
 ];

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { cn } from '@/lib/utils';
 import { AuthProvider } from '@/contexts/auth-provider';
 import { Header } from '@/components/header';
-import { Footer } from '@/components/footer';
 import { Concierge } from '@/components/concierge';
 import { Toaster } from '@/components/ui/toaster';
+import { BookingModal } from '@/components/booking-modal';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -35,9 +35,9 @@ export default function RootLayout({
           <div className="relative flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">{children}</main>
-            <Footer />
           </div>
           <Concierge />
+          <BookingModal />
           <Toaster />
         </AuthProvider>
       </body>

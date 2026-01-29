@@ -1,10 +1,22 @@
 export type FAQ = {
-  topic: 'general' | 'services' | 'booking' | 'rewards';
+  topic: 'general' | 'services' | 'booking' | 'rewards' | 'about' | 'contact';
   question: string;
   answer: string;
 };
 
 export const faqs: FAQ[] = [
+  // About
+  {
+    topic: 'about',
+    question: 'What is Tarz Elite?',
+    answer: 'Tarz Elite is a premium fabric care and laundry service dedicated to providing meticulous cleaning, hygiene, and consistency. We treat your garments as assets, ensuring they receive the best care possible.',
+  },
+  {
+    topic: 'about',
+    question: 'What is your quality promise?',
+    answer: 'Our standards promise is built on three pillars: exceptional quality, uncompromising hygiene, and transparent service. We use state-of-the-art equipment and expert techniques to deliver perfect results every time.',
+  },
+
   // Services
   {
     topic: 'services',
@@ -31,7 +43,7 @@ export const faqs: FAQ[] = [
   {
     topic: 'booking',
     question: 'How do I book a service?',
-    answer: 'You can book a service easily through our website using the 3-step booking wizard. Simply select your service, provide your details, and confirm. You can also call us or use the concierge AI to assist with booking.',
+    answer: 'You can book a service easily through our website by clicking the "Book a Wash" button. This opens a simple 3-step modal wizard. Select your service, provide details, and confirm. The Elite Concierge can also help.',
   },
   {
     topic: 'booking',
@@ -41,33 +53,45 @@ export const faqs: FAQ[] = [
   {
     topic: 'booking',
     question: 'How do I schedule a pickup?',
-    answer: 'During Step 2 of the booking process, you can select your preferred date and time slot for pickup. Our team will confirm the schedule with you.',
+    answer: 'In Step 2 of the booking modal, you can select your preferred date and time slot for pickup. Our team will confirm the schedule with you.',
   },
   {
     topic: 'booking',
-    question: 'What is your cancellation policy?',
-    answer: 'You can cancel or reschedule your appointment free of charge up to 24 hours before your scheduled time. Cancellations within 24 hours may be subject to a small fee.',
+    question: 'Do I need an account to book?',
+    answer: 'You can browse services and start the booking process as a guest. To confirm your booking, we\'ll quickly create an account for you with just your name, email, phone, and a password. This ensures you can track your order and earn loyalty value.',
   },
 
   // Rewards
   {
     topic: 'rewards',
     question: 'How do I earn loyalty value?',
-    answer: 'You earn 5 Ksh in loyalty value for every 100 Ksh you spend on our services. The value is automatically added to your account after a completed and paid service.',
+    answer: 'You earn 5 Ksh in loyalty value for every 100 Ksh you spend (PointsEarned = floor(amountSpent / 100) * 5). The value is automatically added to your account after a completed and paid service.',
   },
   {
     topic: 'rewards',
     question: 'What can I use my loyalty value for?',
-    answer: 'Your loyalty value can be redeemed for bonus wash credit, which can be used to pay for any future service. It\'s like cash in your Tarz Elite account. 1 point equals 1 Ksh.',
+    answer: 'Your loyalty value can be redeemed for bonus wash credit, which can be used to pay for any future service. It acts like cash in your Tarz Elite account, where 1 point equals 1 Ksh. It cannot be withdrawn as cash.',
   },
   {
     topic: 'rewards',
-    question: 'Does my loyalty value expire?',
-    answer: 'No, your loyalty value never expires as long as your account remains active. An active account is one that has had at least one transaction in the last 12 months.',
+    question: 'How are offers determined?',
+    answer: 'Offers are personalized based on your activity, such as visit frequency, services used, and tier status. We aim to provide relevant perks that enhance your experience, like a discount on a service you haven\'t tried or a bonus for being a loyal customer.',
   },
   {
     topic: 'rewards',
     question: 'How do I check my loyalty balance?',
-    answer: 'You can check your loyalty value, tier status, and transaction ledger on the "Rewards" page after logging into your account.',
+    answer: 'You can check your loyalty value, tier status, and a full transaction ledger on the "Rewards" page after logging into your account. The Elite Concierge can also check for you.',
+  },
+
+  // Contact
+  {
+    topic: 'contact',
+    question: 'Where are you located?',
+    answer: 'We are located in Utawala, right behind the new I&M Bank building and opposite the APTC.',
+  },
+  {
+    topic: 'contact',
+    question: 'What are your contact details?',
+    answer: 'You can reach us via WhatsApp or phone at +254 700 123 456, or email us at contact@tarzelite.com. You can also use the Elite Concierge on our website for quick assistance.',
   },
 ];

@@ -28,6 +28,7 @@ import type { Service, Review } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { fetchContextualFaqs } from '@/app/actions';
 import { cn } from '@/lib/utils';
+import { useBookingModal } from '@/hooks/use-booking-modal';
 
 function ServiceReviews({ serviceId, close }: { serviceId: string; close: () => void }) {
   const serviceReviews = allReviews.filter((r) => r.serviceId === serviceId);
@@ -88,6 +89,7 @@ function ServiceReviews({ serviceId, close }: { serviceId: string; close: () => 
 
 function ServiceDetail({ service, close, openReviews }: { service: Service, close: () => void, openReviews: (serviceId: string) => void }) {
   const [faqs, setFaqs] = useState<{ question: string; answer: string }[]>([]);
+  const bookingModal = useBookingModal();
 
   useEffect(() => {
     async function getFaqs() {
@@ -96,6 +98,14 @@ function ServiceDetail({ service, close, openReviews }: { service: Service, clos
     }
     getFaqs();
   }, []);
+  
+  const handleBookClick = () => {
+    close();
+    // Delay opening modal to allow sheet to close
+    setTimeout(() => {
+        bookingModal.openModal(service.id);
+    }, 150);
+  }
 
   return (
     <div>
@@ -170,8 +180,8 @@ function ServiceDetail({ service, close, openReviews }: { service: Service, clos
 
       </div>
        <div className="sticky bottom-0 bg-background/80 backdrop-blur-sm p-6 border-t">
-          <Button size="lg" className="w-full font-bold" asChild>
-            <Link href={`/booking?service=${service.id}`}>Book this Service</Link>
+          <Button size="lg" className="w-full font-bold" onClick={handleBookClick}>
+            Book this Service
           </Button>
         </div>
     </div>
@@ -181,6 +191,7 @@ function ServiceDetail({ service, close, openReviews }: { service: Service, clos
 export default function ServicesPage() {
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [reviewsServiceId, setReviewsServiceId] = useState<string | null>(null);
+  const bookingModal = useBookingModal();
 
   const openReviews = (serviceId: string) => {
     setSelectedService(null);
@@ -228,7 +239,7 @@ export default function ServicesPage() {
                  <p className="text-muted-foreground mb-4 flex-grow">{service.valuePromise}</p>
                  <p className="text-sm text-foreground/60 mb-6">Starts from <span className="font-bold text-lg text-primary">Ksh {service.startingPrice.toLocaleString()}</span></p>
                  <div className="flex gap-2 mt-auto">
-                    <Button className="flex-1 font-bold" asChild><Link href={`/booking?service=${service.id}`}>Book</Link></Button>
+                    <Button className="flex-1 font-bold" onClick={() => bookingModal.openModal(service.id)}>Book</Button>
                     <Button variant="secondary" onClick={() => openDetails(service)} className="flex-1">Details</Button>
                     <Button variant="ghost" onClick={() => openReviews(service.id)}>Reviews</Button>
                  </div>
