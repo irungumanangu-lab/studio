@@ -21,6 +21,7 @@ import { format } from 'date-fns';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Label } from "@/components/ui/label";
 
 const steps = [
   { id: 1, name: 'Select Service' },
