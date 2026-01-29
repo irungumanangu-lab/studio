@@ -1,3 +1,70 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-car",
+      "description": "A luxury black car being detailed, with water glistening on its surface.",
+      "imageUrl": "https://images.unsplash.com/photo-1618418721668-0d1f72aa4bab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsdXh1cnklMjBjYXJ8ZW58MHx8fHwxNzY5NTYyNzg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury car"
+    },
+    {
+      "id": "service-steam-wash",
+      "description": "Close up of a high-pressure steam cleaner on a car's tire.",
+      "imageUrl": "https://images.unsplash.com/photo-1444947295498-07f60c19a4ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjB0aXJlfGVufDB8fHx8MTc2OTY2NTI4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car tire"
+    },
+    {
+      "id": "service-interior",
+      "description": "Immaculately clean and luxurious car interior dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1553260188-75a8d6205b6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FyJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY5NTg4MDY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car interior"
+    },
+    {
+      "id": "service-ceramic",
+      "description": "A person applying ceramic coating to a shiny car hood.",
+      "imageUrl": "https://images.unsplash.com/photo-1731984955137-56486a9bd5d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXIlMjBjb2F0aW5nfGVufDB8fHx8MTc2OTY2NTI4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car coating"
+    },
+    {
+      "id": "service-paint",
+      "description": "A car paint correction tool polishing a red car.",
+      "imageUrl": "https://images.unsplash.com/photo-1666009419871-c8bee023574e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBwYWludHxlbnwwfHx8fDE3Njk1OTc2NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car paint"
+    },
+    {
+      "id": "service-maintenance",
+      "description": "A hand washing a car with a soapy sponge.",
+      "imageUrl": "https://images.unsplash.com/photo-1605164598708-25701594473e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXIlMjB3YXNofGVufDB8fHx8MTc2OTY2NTI4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car wash"
+    },
+    {
+      "id": "service-premium",
+      "description": "A sleek silver sports car in a showroom.",
+      "imageUrl": "https://images.unsplash.com/photo-1707399720697-b1d1502fac58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcG9ydHMlMjBjYXJ8ZW58MHx8fHwxNzY5NjMxMTI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports car"
+    },
+    {
+      "id": "review-avatar-1",
+      "description": "Avatar of a smiling customer.",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njk2MzQxMjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "review-avatar-2",
+      "description": "Avatar of a happy client.",
+      "imageUrl": "https://images.unsplash.com/photo-1592621385612-4d7129426394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMHNtaWxpbmd8ZW58MHx8fHwxNzY5NTY3MjcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "review-avatar-3",
+      "description": "Avatar of a satisfied user.",
+      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njk2MjcxNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "booking-confirmation",
+      "description": "A clean car key fob on a wooden table.",
+      "imageUrl": "https://images.unsplash.com/photo-1533558701576-23c65e0272fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXIlMjBrZXlzfGVufDB8fHx8MTc2OTY2NTI4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car keys"
+    }
+  ]
 }
