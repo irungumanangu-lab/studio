@@ -1,12 +1,13 @@
 diff --git a/node_modules/vaul/package.json b/node_modules/vaul/package.json
-index 13a4358..35a019e 100644
+index 5b9c03f..654c47b 100644
 --- a/node_modules/vaul/package.json
 +++ b/node_modules/vaul/package.json
-@@ -37,6 +37,6 @@
+@@ -48,7 +48,7 @@
+     "react-dom": ">=18"
+   },
    "peerDependencies": {
--    "react": "^16.8 || ^17.0 || ^18.0",
--    "react-dom": "^16.8 || ^17.0 || ^18.0"
-+    "react": "^16.8 || ^17.0 || ^18.0 || ^19.0",
-+    "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0"
-   }
- }
+-    "react": "^16.8 || ^17.0 || ^18.0"
++    "react": "^16.8 || ^17.0 || ^18.0 || ^19.0"
+   },
+   "peerDependenciesMeta": {
+     "react-dom": {
