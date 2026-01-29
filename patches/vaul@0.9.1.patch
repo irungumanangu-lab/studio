@@ -1,13 +1,14 @@
-diff --git a/node_modules/vaul/package.json b/node_modules/vaul/package.json
-index 5b9c03f..654c47b 100644
+patch-package
+
 --- a/node_modules/vaul/package.json
 +++ b/node_modules/vaul/package.json
-@@ -48,7 +48,7 @@
-     "react-dom": ">=18"
+@@ -35,6 +35,6 @@
+     "@radix-ui/react-dialog": "^1.0.5"
    },
    "peerDependencies": {
--    "react": "^16.8 || ^17.0 || ^18.0"
-+    "react": "^16.8 || ^17.0 || ^18.0 || ^19.0"
-   },
-   "peerDependenciesMeta": {
-     "react-dom": {
+-    "react": "^16.8 || ^17.0 || ^18.0",
+-    "react-dom": "^16.8 || ^17.0 || ^18.0"
++    "react": "^16.8 || ^17.0 || ^18.0 || ^19.0.0",
++    "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0.0"
+   }
+ }
